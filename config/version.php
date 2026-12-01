@@ -1,6 +1,6 @@
 <?php
 return [
-    'version' => '1.3.4',
-    'released_at' => '2026-11-02',
-    'name' => 'Úpravy ekonomických ukazatelů a rozhraní',
+    'version' => '1.3.5',
+    'released_at' => '2026-12-01',
+    'name' => 'Poznámky v exportu docházky',
 ];
