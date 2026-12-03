@@ -1,6 +1,7 @@
 <?php
 
 return [
+    ['version' => '1.3.6', 'released_at' => '2026-12-03', 'title' => 'Přehlednější výplaty a docházka', 'important' => false, 'changes' => ['Rozpis dní v rozpracované výplatě je sbalený a lze jej rozbalit.', 'Kompaktnější výplatní formuláře se na široké obrazovce zobrazují ve dvou sloupcích.', 'Po uložení výplaty nebo docházky se stránka vrátí k upravenému zaměstnanci nebo dni.']],
     ['version' => '1.3.5', 'released_at' => '2026-12-01', 'title' => 'Poznámky v exportu docházky', 'important' => false, 'changes' => ['Export docházky zobrazuje kód speciální docházky společně s poznámkou zaměstnance, oddělené čárkou.']],
     ['version' => '1.3.4', 'released_at' => '2026-11-02', 'title' => 'Příplatky, osobní ohodnocení a dovolená', 'important' => false, 'changes' => ['Minimální délka směny pro pevné víkendové a sváteční příplatky.', 'V detailu výplaty se zobrazuje osobní ohodnocení za minulý měsíc.', 'Widget dovolené odděluje plánovanou a vyčerpanou dovolenou.']],
     [

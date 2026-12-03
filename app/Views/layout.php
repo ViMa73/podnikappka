@@ -1235,5 +1235,20 @@ document.addEventListener('DOMContentLoaded', function () {
     <?php endif; ?>
 });
 </script>
+<script>
+(function () {
+  var hash = location.hash.slice(1);
+  if (!/^(payroll-user-\d+|attendance-day-\d{4}-\d{2}-\d{2})$/.test(hash)) return;
+  var target = document.getElementById(hash);
+  if (!target) return;
+  function restore() {
+    requestAnimationFrame(function () {
+      target.scrollIntoView({block: 'start', inline: 'nearest', behavior: 'instant'});
+    });
+  }
+  if (document.readyState === 'complete') restore();
+  else window.addEventListener('load', restore, {once: true});
+})();
+</script>
 </body>
 </html>

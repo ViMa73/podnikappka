@@ -361,7 +361,7 @@ class PayrollsController
         ]);
 
         $_SESSION['flash_success'] = 'Položka výplaty byla upravena.';
-        header('Location: /payrolls/' . $periodId);
+        header('Location: /payrolls/' . $periodId . '#payroll-user-' . (int)$item['user_id']);
         exit;
     }
 
@@ -502,7 +502,7 @@ class PayrollsController
         );
 
         $_SESSION['flash_success'] = 'Položka výplaty byla znovu dopočítána z docházky.';
-        header('Location: /payrolls/' . $periodId);
+        header('Location: /payrolls/' . $periodId . '#payroll-user-' . (int)$item['user_id']);
         exit;
     }
 

@@ -411,6 +411,6 @@ class AttendanceController
         ]);
 
         $_SESSION['flash_success'] = "Docházka byla uložena.";
-        $this->redirect('/attendance?month=' . urlencode($monthParam));
+        $this->redirect('/attendance?month=' . urlencode($monthParam) . '#attendance-day-' . rawurlencode($workDate));
     }
 }

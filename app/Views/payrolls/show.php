@@ -67,6 +67,12 @@
   }
 ?>
 
+<style>
+.payroll-draft-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: start; }
+@media (min-width: 1440px) { .payroll-draft-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.payroll-employee { scroll-margin-top: 1rem; }
+.payroll-days summary { display: list-item; }
+</style>
 <div class="space-y-6">
   <div class="rounded-2xl shadow p-6"
        style="background: var(--card); border: 1px solid var(--border);">
@@ -116,13 +122,13 @@
       </div>
     </div>
   <?php else: ?>
-    <div class="space-y-4">
+    <div class="<?= ($period['status'] ?? '') === 'draft' ? 'payroll-draft-grid' : 'space-y-4' ?>">
       <?php foreach ($items as $item): ?>
         <?php
           $hoursShortfall = (float)$item['credited_hours'] < (float)$item['target_hours'];
         ?>
 
-        <div class="rounded-2xl shadow p-6"
+        <div id="payroll-user-<?= (int)$item['user_id'] ?>" class="rounded-2xl shadow p-4 min-w-0 payroll-employee"
              style="background: var(--card); border: 1px solid var(--border);">
           <div class="flex items-start justify-between gap-4 mb-4">
             <div>
@@ -144,29 +150,29 @@
             </div>
           </div>
 
-          <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-4 mb-5">
-            <div class="rounded-xl p-4" style="background: var(--bg); border: 1px solid var(--border);">
+          <div class="grid grid-cols-2 gap-2 mb-3">
+            <div class="rounded-xl p-3" style="background: var(--bg); border: 1px solid var(--border);">
               <div class="text-sm" style="color: var(--muted);">Základní mzda</div>
               <div class="font-semibold mt-1" style="color: var(--text);">
                 <?= number_format((float)$item['base_salary_amount'], 2, ',', ' ') ?> Kč
               </div>
             </div>
 
-            <div class="rounded-xl p-4" style="background: var(--bg); border: 1px solid var(--border);">
+            <div class="rounded-xl p-3" style="background: var(--bg); border: 1px solid var(--border);">
               <div class="text-sm" style="color: var(--muted);">Firemní prémie</div>
               <div class="font-semibold mt-1" style="color: var(--text);">
                 <?= number_format((float)$item['company_bonus_amount'], 2, ',', ' ') ?> Kč
               </div>
             </div>
 
-            <div class="rounded-xl p-4" style="background: var(--bg); border: 1px solid var(--border);">
+            <div class="rounded-xl p-3" style="background: var(--bg); border: 1px solid var(--border);">
               <div class="text-sm" style="color: var(--muted);">Příplatek víkend</div>
               <div class="font-semibold mt-1" style="color: var(--text);">
                 <?= number_format((float)$item['weekend_bonus_amount'], 2, ',', ' ') ?> Kč
               </div>
             </div>
 
-            <div class="rounded-xl p-4" style="background: var(--bg); border: 1px solid var(--border);">
+            <div class="rounded-xl p-3" style="background: var(--bg); border: 1px solid var(--border);">
               <div class="text-sm" style="color: var(--muted);">Příplatek svátek</div>
               <div class="font-semibold mt-1" style="color: var(--text);">
                 <?= number_format((float)$item['holiday_bonus_amount'], 2, ',', ' ') ?> Kč
@@ -174,15 +180,15 @@
             </div>
           </div>
 
-          <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-4 mb-5">
-            <div class="rounded-xl p-4" style="background: var(--bg); border: 1px solid var(--border);">
+          <div class="grid grid-cols-2 gap-2 mb-3">
+            <div class="rounded-xl p-3" style="background: var(--bg); border: 1px solid var(--border);">
               <div class="text-sm" style="color: var(--muted);">Dotační hodiny</div>
               <div class="font-semibold mt-1" style="color: var(--text);">
                 <?= number_format((float)$item['target_hours'], 2, ',', ' ') ?> hod.
               </div>
             </div>
 
-            <div class="rounded-xl p-4"
+            <div class="rounded-xl p-3"
                  style="
                    background: <?= $hoursShortfall ? 'var(--notification-error-bg, #fee2e2)' : 'var(--bg)' ?>;
                    border: 1px solid <?= $hoursShortfall ? 'var(--notification-error-border, #fecaca)' : 'var(--border)' ?>;
@@ -200,14 +206,14 @@
               <?php endif; ?>
             </div>
 
-            <div class="rounded-xl p-4" style="background: var(--bg); border: 1px solid var(--border);">
+            <div class="rounded-xl p-3" style="background: var(--bg); border: 1px solid var(--border);">
               <div class="text-sm" style="color: var(--muted);">Víkendy / svátky</div>
               <div class="font-semibold mt-1" style="color: var(--text);">
                 <?= number_format((float)$item['weekend_hours'], 2, ',', ' ') ?> / <?= number_format((float)$item['holiday_hours'], 2, ',', ' ') ?> hod.
               </div>
             </div>
 
-            <div class="rounded-xl p-4" style="background: var(--bg); border: 1px solid var(--border);">
+            <div class="rounded-xl p-3" style="background: var(--bg); border: 1px solid var(--border);">
               <div class="text-sm" style="color: var(--muted);">Dovolená / OČR / PN</div>
               <div class="font-semibold mt-1" style="color: var(--text);">
                 <?= number_format((float)$item['vacation_hours'], 2, ',', ' ') ?> /
@@ -218,17 +224,17 @@
           </div>
 
           <?php if ($canManage && ($period['status'] ?? '') === 'draft'): ?>
-            <form method="POST" action="/payrolls/<?= (int)$period['id'] ?>/update-item" class="space-y-4 mb-3">
+            <form method="POST" action="/payrolls/<?= (int)$period['id'] ?>/update-item" class="space-y-2 mb-3">
               <?= \Core\CSRF::field() ?>
               <input type="hidden" name="item_id" value="<?= (int)$item['id'] ?>">
 
-              <div class="grid md:grid-cols-2 gap-4">
+              <div class="grid md:grid-cols-2 gap-2">
                 <div>
                   <label class="text-sm" style="color: var(--text);">Osobní ohodnocení<?php if (isset($previousPersonalBonuses[(int)$item['user_id']])): ?> (minule: <?= number_format($previousPersonalBonuses[(int)$item['user_id']], 2, ',', ' ') ?> Kč)<?php endif; ?></label>
                   <input type="text"
                          name="personal_bonus_amount"
                          value="<?= htmlspecialchars((string)$item['personal_bonus_amount']) ?>"
-                         class="mt-1 w-full px-4 py-3 rounded-lg"
+                         class="mt-1 w-full px-3 py-2 rounded-lg"
                          style="background: var(--bg); border: 1px solid var(--border); color: var(--text);">
                 </div>
 
@@ -237,12 +243,12 @@
                   <input type="text"
                          name="note"
                          value="<?= htmlspecialchars((string)($item['note'] ?? '')) ?>"
-                         class="mt-1 w-full px-4 py-3 rounded-lg"
+                         class="mt-1 w-full px-3 py-2 rounded-lg"
                          style="background: var(--bg); border: 1px solid var(--border); color: var(--text);">
                 </div>
               </div>
 
-              <button class="btn-primary px-5 py-3 rounded-lg font-semibold">
+              <button class="btn-primary px-4 py-2 rounded-lg font-semibold">
                 Uložit úpravy zaměstnance
               </button>
             </form>
@@ -267,7 +273,7 @@
               </form>
             </div>
           <?php elseif ((float)$item['personal_bonus_amount'] > 0 || !empty($item['note'])): ?>
-            <div class="mb-5 rounded-xl p-4" style="background: var(--bg); border: 1px solid var(--border);">
+            <div class="mb-5 rounded-xl p-3" style="background: var(--bg); border: 1px solid var(--border);">
               <div class="text-sm" style="color: var(--muted);">Osobní ohodnocení</div>
               <div class="font-semibold mt-1" style="color: var(--text);">
                 <?= number_format((float)$item['personal_bonus_amount'], 2, ',', ' ') ?> Kč
@@ -281,8 +287,9 @@
             </div>
           <?php endif; ?>
 
-          <div class="rounded-xl p-4" style="background: var(--bg); border: 1px solid var(--border);">
-            <div class="font-semibold mb-3" style="color: var(--text);">Rozpis dní</div>
+          <details class="rounded-xl p-3 payroll-days" <?= ($period['status'] ?? '') === 'draft' ? '' : 'open' ?> style="background: var(--bg); border: 1px solid var(--border);">
+            <summary class="font-semibold cursor-pointer" style="color: var(--text);">Rozpis dní</summary>
+            <div class="mt-3">
 
             <?php $days = $daysByItem[(int)$item['id']] ?? []; ?>
             <?php if (empty($days)): ?>
@@ -300,7 +307,8 @@
                 <?php endforeach; ?>
               </div>
             <?php endif; ?>
-          </div>
+            </div>
+          </details>
         </div>
       <?php endforeach; ?>
     </div>

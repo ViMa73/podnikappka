@@ -228,7 +228,7 @@ foreach ($days as $day) {
         $isOpenDefault = $isToday;
       ?>
 
-      <div class="rounded-2xl shadow overflow-hidden attendance-card"
+      <div id="attendance-day-<?= htmlspecialchars($dateKey, ENT_QUOTES) ?>" class="rounded-2xl shadow overflow-hidden attendance-card"
            style="background: var(--card); border: 1px solid var(--border);">
 
         <button type="button"
@@ -578,6 +578,13 @@ foreach ($days as $day) {
       }
     });
   });
+
+  var savedCard = document.getElementById(location.hash.slice(1));
+  if (savedCard && savedCard.classList.contains('attendance-card')) {
+    closeAllCards(savedCard);
+    savedCard.querySelector('.attendance-panel').classList.remove('hidden');
+    savedCard.querySelector('.attendance-chevron').textContent = '−';
+  }
 
   document.querySelectorAll('.attendance-day-form').forEach(function (form) {
     updateRow(form);
